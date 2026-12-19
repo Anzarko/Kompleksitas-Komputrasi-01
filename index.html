@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kompleksitas Komputasi — Bahasa Formal dan Automata</title>
+  <meta name="description" content="Penjelasan interaktif kompleksitas komputasi: cara mengukur, kaitan dengan Bahasa Formal dan Automata, serta kelas P, NP, NP-Complete, dan NP-Hard." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230e1320'/><path d='M10 52 C30 50 44 36 54 10' stroke='%23c084fc' stroke-width='6' fill='none' stroke-linecap='round'/><path d='M10 52 L54 30' stroke='%234ade80' stroke-width='6' stroke-linecap='round'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="progress"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#beranda" class="brand"><span class="logo">𝒪</span> Kompleksitas<b>Komputasi</b></a>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+      <nav id="menu">
+        <a href="#video">Video</a>
+        <a href="#definisi">Definisi</a>
+        <a href="#pengukuran">Pengukuran</a>
+        <a href="#kaitan">Kaitan BFA</a>
+        <a href="#cfg">Diagram CFG</a>
+        <a href="#kelas">P · NP</a>
+        <a href="#peta">Peta Kelas</a>
+        <a href="#pemanfaatan">Pemanfaatan</a>
+        <a href="#kuis">Kuis</a>
+      </nav>
+      <button class="theme" id="themeBtn" title="Ganti tema">◐</button>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="beranda" class="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="container hero-content">
+      <p class="eyebrow" id="courseLine">Bahasa Formal dan Automata</p>
+      <h1>Kompleksitas<br /><span class="grad">Komputasi</span></h1>
+      <p class="lead">Seberapa <em>sulit</em> sebuah masalah bagi komputer? Pelajari cara mengukurnya, kaitannya dengan automata &amp; bahasa formal, serta kelas <b class="c-p">P</b>, <b class="c-np">NP</b>, <b class="c-npc">NP-Complete</b>, dan <b class="c-nph">NP-Hard</b> — lewat simulasi yang bisa Anda coba langsung.</p>
+      <div class="hero-btns">
+        <a href="#video" class="btn primary">▶ Tonton video</a>
+        <a href="#definisi" class="btn">Mulai belajar ↓</a>
+      </div>
+      <p class="author" id="authorLine"></p>
+      <div class="hero-stats">
+        <div><b>12</b><span>simulasi interaktif</span></div>
+        <div><b>4</b><span>kelas kompleksitas</span></div>
+        <div><b>10</b><span>soal kuis</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+  <!-- ===================== VIDEO ===================== -->
+  <section id="video" class="section">
+    <div class="container">
+      <p class="kicker">00 · Video</p>
+      <h2>Video Penjelasan</h2>
+      <p class="sub">Ringkasan seluruh materi dalam bentuk video animasi. Klik bab untuk melompat ke bagian tertentu.</p>
+      <div class="video-wrap">
+        <div class="player" id="player"></div>
+        <aside class="chapters">
+          <h4>Bab video</h4>
+          <ol id="chapterList"></ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DEFINISI ===================== -->
+  <section id="definisi" class="section">
+    <div class="container">
+      <p class="kicker c-np">01 · Definisi</p>
+      <h2>Apa itu Kompleksitas Komputasi?</h2>
+      <div class="grid2">
+        <div>
+          <p><b>Kompleksitas komputasi</b> adalah cabang ilmu komputer yang mempelajari <b>sumber daya</b> yang dibutuhkan sebuah algoritma atau mesin untuk menyelesaikan suatu masalah, dan bagaimana kebutuhan itu <b>tumbuh</b> ketika ukuran input <span class="m">n</span> membesar.</p>
+          <ul class="ticks">
+            <li><b>Waktu</b> — jumlah langkah komputasi, ditulis <span class="m">T(n)</span>.</li>
+            <li><b>Ruang</b> — jumlah sel memori/pita yang dipakai, ditulis <span class="m">S(n)</span>.</li>
+          </ul>
+          <div class="compare">
+            <div class="card muted-card">
+              <h4>Teori Komputabilitas</h4>
+              <p>“<i>Bisakah</i> masalah ini diselesaikan oleh mesin?”</p>
+              <small>Contoh: Halting Problem → tidak bisa (undecidable).</small>
+            </div>
+            <div class="card np-card">
+              <h4>Teori Kompleksitas</h4>
+              <p>“<i>Seberapa efisien</i> masalah ini bisa diselesaikan?”</p>
+              <small>Contoh: sorting → O(n log n), SAT → belum diketahui polinomial.</small>
+            </div>
+          </div>
+        </div>
+        <div class="card demo">
+          <h4>🔧 Coba: pertumbuhan sumber daya</h4>
+          <p class="small">Geser ukuran input <span class="m">n</span> dan lihat kebutuhan waktu algoritma O(n²) serta memori O(n).</p>
+          <label class="slider-row">n = <b id="resN">10</b>
+            <input type="range" id="resSlider" min="1" max="100" value="10" /></label>
+          <div class="meter"><span>Waktu T(n) = n²</span><div class="bar"><i id="resTime" class="y"></i></div><b id="resTimeV">100</b></div>
+          <div class="meter"><span>Ruang S(n) = n</span><div class="bar"><i id="resSpace" class="b"></i></div><b id="resSpaceV">10</b></div>
+          <p class="small muted">Saat n naik 10×, waktu naik 100× tetapi memori hanya 10×. Inilah yang dipelajari teori kompleksitas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PENGUKURAN ===================== -->
+  <section id="pengukuran" class="section alt">
+    <div class="container">
+      <p class="kicker c-y">02 · Pengukuran</p>
+      <h2>Bagaimana Mengukurnya?</h2>
+      <div class="grid2">
+        <div>
+          <ol class="steps">
+            <li><b>Tentukan ukuran input n</b> — panjang string, banyak elemen, banyak simpul graf.</li>
+            <li><b>Hitung langkah dasar</b> — perbandingan, penugasan, atau satu transisi Mesin Turing.</li>
+            <li><b>Ambil kasus terburuk</b> (<i>worst case</i>) — jaminan batas atas untuk semua input berukuran n.</li>
+            <li><b>Sederhanakan dengan notasi asimtotik</b> — buang konstanta & suku orde rendah.</li>
+          </ol>
+          <div class="formula">
+            <span>T(n) = <b class="c-y">3n²</b> <s>+ 5n + 2</s></span>
+            <span class="arrow">⟹</span>
+            <span class="c-p big">O(n²)</span>
+          </div>
+          <table class="mini">
+            <tr><th>Notasi</th><th>Arti</th></tr>
+            <tr><td class="m">O(f(n))</td><td>batas atas — tumbuh <b>paling cepat</b> seperti f(n)</td></tr>
+            <tr><td class="m">Ω(f(n))</td><td>batas bawah — tumbuh <b>paling lambat</b> seperti f(n)</td></tr>
+            <tr><td class="m">Θ(f(n))</td><td>batas ketat — tumbuh <b>persis</b> seperti f(n)</td></tr>
+          </table>
+        </div>
+        <div class="card demo">
+          <h4>🔍 Simulasi: menghitung langkah pencarian</h4>
+          <div class="controls">
+            <select id="srAlgo">
+              <option value="linear">Pencarian linear — O(n)</option>
+              <option value="binary">Pencarian biner — O(log n)</option>
+            </select>
+            <label>n <input type="number" id="srSize" min="4" max="32" value="12" /></label>
+          </div>
+          <div id="srArray" class="arr"></div>
+          <div class="controls">
+            <label>Cari <input type="number" id="srTarget" value="0" /></label>
+            <button class="btn sm primary" id="srRun">Jalankan</button>
+            <button class="btn sm" id="srWorst">Kasus terburuk</button>
+            <button class="btn sm" id="srShuffle">Acak</button>
+          </div>
+          <p class="status" id="srStatus">Pilih angka lalu tekan <b>Jalankan</b>.</p>
+        </div>
+      </div>
+
+      <div class="card demo wide">
+        <div class="demo-head">
+          <h4>📈 Grafik laju pertumbuhan</h4>
+          <div class="controls">
+            <label class="slider-row">n maks = <b id="gN">20</b><input type="range" id="gSlider" min="5" max="60" value="20" /></label>
+            <label class="chk"><input type="checkbox" id="gLog" /> skala log</label>
+          </div>
+        </div>
+        <div id="gLegend" class="legend"></div>
+        <canvas id="growthCanvas" height="360"></canvas>
+      </div>
+
+      <div class="card demo wide">
+        <div class="demo-head">
+          <h4>⏱️ Kalkulator waktu eksekusi</h4>
+          <div class="controls">
+            <label>n = <input type="number" id="cN" min="1" max="1000000" value="50" /></label>
+            <label>Kecepatan <select id="cSpeed">
+              <option value="1e6">10⁶ langkah/detik (lambat)</option>
+              <option value="1e9" selected>10⁹ langkah/detik (PC biasa)</option>
+              <option value="1e12">10¹² langkah/detik (superkomputer kecil)</option>
+            </select></label>
+          </div>
+        </div>
+        <div class="table-scroll"><table class="calc" id="calcTable"></table></div>
+        <p class="small muted">Umur alam semesta ± 13,8 miliar tahun. Perhatikan kapan algoritma eksponensial melewatinya.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== KAITAN BFA ===================== -->
+  <section id="kaitan" class="section">
+    <div class="container">
+      <p class="kicker c-npc">03 · Kaitan</p>
+      <h2>Kaitan dengan Bahasa Formal &amp; Automata</h2>
+      <div class="grid2">
+        <div>
+          <p>Dalam teori komputasi, setiap <b>masalah keputusan</b> (jawaban ya/tidak) dinyatakan sebagai <b>bahasa formal</b> <span class="m">L ⊆ Σ*</span>. Menyelesaikan masalah = memutuskan apakah <span class="m">w ∈ L</span>. Maka kompleksitas = <b>biaya mesin untuk memutuskan keanggotaan</b>.</p>
+          <div class="eq-card">
+            <div><small>Masalah</small><p>“Apakah jumlah 0 dan 1 pada w sama?”</p></div>
+            <div class="eq">⇔</div>
+            <div><small>Bahasa</small><p class="m">L = { w ∈ {0,1}* | #0(w) = #1(w) }</p></div>
+          </div>
+          <p>Kelas <b>P</b> dan <b>NP</b> didefinisikan memakai <b>Mesin Turing</b>, sedangkan model yang lebih lemah (DFA, PDA) memberi jaminan efisiensi untuk kelas bahasanya.</p>
+          <p class="small muted">Klik setiap tingkat hierarki Chomsky di samping →</p>
+        </div>
+        <div>
+          <div class="chomsky" id="chomsky">
+            <div class="lvl l0" data-k="0"><span>Tipe 0 · Recursively Enumerable</span>
+              <div class="lvl l1" data-k="1"><span>Tipe 1 · Context-Sensitive</span>
+                <div class="lvl l2" data-k="2"><span>Tipe 2 · Bebas Konteks</span>
+                  <div class="lvl l3" data-k="3"><span>Tipe 3 · Reguler</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card info" id="chomskyInfo"></div>
+        </div>
+      </div>
+
+      <div class="grid2 top-gap">
+        <div class="card demo">
+          <h4>🔵 DFA: string biner dengan jumlah “1” genap</h4>
+          <svg id="dfaSvg" viewBox="0 0 420 170" class="dfa"></svg>
+          <div class="controls">
+            <input type="text" id="dfaInput" value="1011010" maxlength="24" class="mono" />
+            <button class="btn sm primary" id="dfaRun">Jalankan</button>
+          </div>
+          <div id="dfaTape" class="tape small-tape"></div>
+          <p class="status" id="dfaStatus">DFA membaca tiap simbol tepat satu kali → waktu <b>O(n)</b>, memori <b>O(1)</b>.</p>
+        </div>
+
+        <div class="card demo">
+          <h4>⚙️ Mesin Turing untuk L = { 0ᵏ1ᵏ | k ≥ 0 }</h4>
+          <div class="controls">
+            <input type="text" id="tmInput" value="000111" maxlength="16" class="mono" />
+            <button class="btn sm" id="tmReset">Muat</button>
+            <button class="btn sm" id="tmStep">Langkah ▸</button>
+            <button class="btn sm primary" id="tmPlay">▶ Putar</button>
+            <label class="slider-row">kecepatan<input type="range" id="tmSpeed" min="1" max="20" value="6" /></label>
+          </div>
+          <div id="tmTape" class="tape"></div>
+          <div class="tm-info">
+            <span>state: <b id="tmState" class="m">q0</b></span>
+            <span>langkah: <b id="tmSteps">0</b></span>
+            <span id="tmResult"></span>
+          </div>
+          <details class="small">
+            <summary>Tabel transisi</summary>
+            <table class="mini mono">
+              <tr><th>state</th><th>baca</th><th>tulis, gerak, ke</th></tr>
+              <tr><td>q0</td><td>0</td><td>X, R, q1</td></tr>
+              <tr><td>q0</td><td>Y</td><td>Y, R, q3</td></tr>
+              <tr><td>q0</td><td>⊔</td><td>terima (string kosong)</td></tr>
+              <tr><td>q1</td><td>0 / Y</td><td>tetap, R, q1</td></tr>
+              <tr><td>q1</td><td>1</td><td>Y, L, q2</td></tr>
+              <tr><td>q2</td><td>0 / Y</td><td>tetap, L, q2</td></tr>
+              <tr><td>q2</td><td>X</td><td>X, R, q0</td></tr>
+              <tr><td>q3</td><td>Y</td><td>Y, R, q3</td></tr>
+              <tr><td>q3</td><td>⊔</td><td>terima</td></tr>
+              <tr><td colspan="3">kombinasi lain → tolak</td></tr>
+            </table>
+          </details>
+        </div>
+      </div>
+
+      <div class="card demo wide">
+        <div class="demo-head"><h4>📊 Bukti empiris: langkah Mesin Turing tumbuh kuadratik</h4>
+        <span class="small muted">Dihitung langsung dari simulator di atas untuk input 0ᵏ1ᵏ</span></div>
+        <canvas id="tmChart" height="260"></canvas>
+        <p class="small">Ada ± n/2 putaran dan tiap putaran berjalan ± n langkah ⇒ <b>T(n) = O(n²)</b>. Karena polinomial, <span class="m">L ∈ P</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CFG ===================== -->
+  <section id="cfg" class="section alt">
+    <div class="container">
+      <p class="kicker c-npc">04 · Diagram Bebas Konteks</p>
+      <h2>Context-Free Grammar, Pohon Penurunan &amp; Algoritma CYK</h2>
+      <p class="sub">Tata bahasa bebas konteks (CFG) <span class="m">G = (V, Σ, R, S)</span> menghasilkan bahasa bebas konteks. Diagramnya berupa <b>pohon penurunan (parse tree)</b>. Menguji apakah sebuah string dapat diturunkan adalah masalah keputusan yang berada di <b class="c-p">P</b>.</p>
+
+      <div class="card demo wide">
+        <div class="demo-head">
+          <h4>🌳 Pembangkit pohon penurunan</h4>
+          <div class="controls">
+            <select id="gramSel">
+              <option value="expr">Ekspresi aritmetika</option>
+              <option value="anbn">L = { 0ⁿ1ⁿ }</option>
+            </select>
+            <input type="text" id="cfgInput" class="mono" value="a+b*(c+d)" />
+            <button class="btn sm primary" id="cfgBuild">Bangun pohon</button>
+          </div>
+        </div>
+        <div class="grid-cfg">
+          <div>
+            <pre class="grammar" id="grammarBox"></pre>
+            <div class="controls">
+              <button class="btn sm" id="cfgPrev">◂</button>
+              <span class="small">Langkah <b id="cfgStepN">0</b>/<b id="cfgStepT">0</b></span>
+              <button class="btn sm" id="cfgNext">▸</button>
+              <button class="btn sm" id="cfgAll">Semua</button>
+            </div>
+            <ol class="deriv mono" id="derivList"></ol>
+          </div>
+          <div class="tree-box"><svg id="treeSvg"></svg></div>
+        </div>
+        <p class="status" id="cfgStatus"></p>
+      </div>
+
+      <div class="card demo wide">
+        <div class="demo-head">
+          <h4>🧮 Algoritma CYK — uji keanggotaan dalam O(n³)</h4>
+          <div class="controls">
+            <input type="text" id="cykInput" class="mono" value="000111" maxlength="14" />
+            <button class="btn sm primary" id="cykRun">Jalankan CYK</button>
+            <button class="btn sm" id="cykFast">Langsung hasil</button>
+          </div>
+        </div>
+        <div class="grid-cfg">
+          <div>
+            <pre class="grammar">Grammar dalam Chomsky Normal Form
+untuk L = { 0ⁿ1ⁿ | n ≥ 1 }:
+
+S → A B | A C
+C → S B
+A → 0
+B → 1</pre>
+            <p class="small">Sel <span class="m">[i, l]</span> berisi variabel yang dapat menurunkan substring sepanjang <span class="m">l</span> mulai posisi <span class="m">i</span>. Tiga perulangan bersarang (panjang × posisi × titik potong) ⇒ <b>O(n³ · |G|)</b>.</p>
+            <div class="tm-info"><span>operasi: <b id="cykOps">0</b></span><span>n³ = <b id="cykN3">0</b></span><span id="cykResult"></span></div>
+          </div>
+          <div class="table-scroll"><div id="cykTable" class="cyk"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== KELAS ===================== -->
+  <section id="kelas" class="section">
+    <div class="container">
+      <p class="kicker c-p">05 · Kelas Kompleksitas</p>
+      <h2>P, NP, NP-Complete, NP-Hard</h2>
+      <div class="tabs" id="classTabs">
+        <button data-c="p" class="active c-p">P</button>
+        <button data-c="np" class="c-np">NP</button>
+        <button data-c="npc" class="c-npc">NP-Complete</button>
+        <button data-c="nph" class="c-nph">NP-Hard</button>
+      </div>
+      <div class="card tab-body" id="classBody"></div>
+
+      <div class="grid2 top-gap">
+        <div class="card demo">
+          <h4>🎯 Subset Sum: <span class="c-np">verifikasi</span> vs <span class="c-red">pencarian</span></h4>
+          <p class="small">Adakah subset yang jumlahnya tepat = target? Klik angka untuk menyusun <b>sertifikat</b>, atau biarkan komputer mencoba semua 2ⁿ kemungkinan.</p>
+          <div class="controls">
+            <label class="slider-row">n = <b id="ssN">12</b><input type="range" id="ssSlider" min="4" max="24" value="12" /></label>
+            <button class="btn sm" id="ssNew">Soal baru</button>
+          </div>
+          <p>Target: <b class="big c-y" id="ssTarget">0</b> &nbsp; Pilihan Anda: <b id="ssSum">0</b></p>
+          <div class="nums" id="ssNums"></div>
+          <div class="controls">
+            <button class="btn sm primary" id="ssVerify">✔ Verifikasi sertifikat</button>
+            <button class="btn sm danger" id="ssBrute">⚡ Cari brute force</button>
+          </div>
+          <p class="status" id="ssStatus"></p>
+        </div>
+
+        <div class="card demo">
+          <h4>💡 SAT: masalah NP-Complete pertama</h4>
+          <p class="mono small formula-sat" id="satFormula"></p>
+          <div class="vars" id="satVars"></div>
+          <div id="satClauses" class="clauses"></div>
+          <div class="controls">
+            <button class="btn sm danger" id="satBrute">Coba semua 2ⁿ penugasan</button>
+          </div>
+          <div class="table-scroll"><table class="mini mono" id="satTable"></table></div>
+        </div>
+      </div>
+
+      <div class="card demo wide">
+        <div class="demo-head"><h4>🔗 Rantai reduksi NP-Complete (klik simpul)</h4>
+        <span class="small muted">A → B artinya A ≤ₚ B: A direduksi ke B dalam waktu polinomial</span></div>
+        <div class="red-wrap">
+          <svg id="redSvg" viewBox="0 0 900 360"></svg>
+          <div class="card info" id="redInfo">Klik salah satu masalah pada diagram.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PETA ===================== -->
+  <section id="peta" class="section alt">
+    <div class="container">
+      <p class="kicker c-y">06 · Peta Kelas</p>
+      <h2>Hubungan P, NP, NP-Complete, NP-Hard</h2>
+      <div class="controls center">
+        <div class="switch" id="worldSwitch">
+          <button data-w="neq" class="active">Jika P ≠ NP</button>
+          <button data-w="eq">Jika P = NP</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <svg id="eulerSvg" viewBox="0 0 520 470" class="euler"></svg>
+        <div>
+          <p class="small">Klik sebuah masalah untuk melihat letaknya:</p>
+          <div class="chips" id="probChips"></div>
+          <div class="card info" id="probInfo">Pertanyaan <b>P vs NP</b> belum terjawab dan termasuk salah satu <i>Millennium Prize Problems</i> dari Clay Mathematics Institute (hadiah US$1.000.000).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PEMANFAATAN ===================== -->
+  <section id="pemanfaatan" class="section">
+    <div class="container">
+      <p class="kicker c-p">07 · Pemanfaatan Pengetahuan</p>
+      <h2>Untuk Apa Kita Mempelajari Ini?</h2>
+      <div class="apps" id="apps"></div>
+
+      <div class="card demo wide top-gap">
+        <div class="demo-head">
+          <h4>🛵 Studi kasus: rute kurir (Travelling Salesman Problem)</h4>
+          <div class="controls">
+            <button class="btn sm" id="tspRand">Acak kota</button>
+            <button class="btn sm" id="tspClear">Kosongkan</button>
+            <button class="btn sm primary" id="tspExact">Eksak (brute force)</button>
+            <button class="btn sm" id="tspNN">Heuristik nearest neighbor</button>
+          </div>
+        </div>
+        <p class="small">Klik pada kanvas untuk menambah lokasi (maks. 10). Bandingkan solusi <b>eksak</b> (mencoba semua rute, (n−1)! kemungkinan) dengan <b>heuristik</b> cepat yang belum tentu optimal.</p>
+        <div class="tsp-wrap">
+          <canvas id="tspCanvas" height="380"></canvas>
+          <div class="tsp-stats" id="tspStats"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== KUIS ===================== -->
+  <section id="kuis" class="section alt">
+    <div class="container narrow">
+      <p class="kicker c-y">08 · Kuis</p>
+      <h2>Uji Pemahaman</h2>
+      <div class="quiz card" id="quiz"></div>
+    </div>
+  </section>
+
+  <!-- ===================== RINGKASAN ===================== -->
+  <section id="ringkasan" class="section">
+    <div class="container">
+      <p class="kicker c-np">09 · Ringkasan</p>
+      <h2>Ringkasan</h2>
+      <div class="table-scroll">
+      <table class="summary">
+        <tr><th>Kelas</th><th>Arti singkat</th><th>Definisi formal</th><th>Contoh</th></tr>
+        <tr><td><span class="tag p">P</span></td><td>Mudah <b>diselesaikan</b></td><td>Diputuskan Mesin Turing deterministik dalam waktu O(nᵏ)</td><td>Sorting, Dijkstra, CYK, uji prima</td></tr>
+        <tr><td><span class="tag np">NP</span></td><td>Mudah <b>diverifikasi</b></td><td>Sertifikat dapat diperiksa dalam waktu polinomial ≡ diputuskan MT nondeterministik dalam waktu polinomial</td><td>Sudoku, Siklus Hamilton, Subset Sum</td></tr>
+        <tr><td><span class="tag npc">NP-Complete</span></td><td>Tersulit <b>di dalam</b> NP</td><td>X ∈ NP dan ∀A ∈ NP: A ≤ₚ X</td><td>SAT, 3-SAT, Clique, Vertex Cover</td></tr>
+        <tr><td><span class="tag nph">NP-Hard</span></td><td>Minimal sesulit NP</td><td>∀A ∈ NP: A ≤ₚ X (X tidak harus di NP)</td><td>TSP optimasi, Halting Problem</td></tr>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REFERENSI ===================== -->
+  <section id="referensi" class="section alt">
+    <div class="container narrow">
+      <h2>Referensi</h2>
+      <ol class="refs">
+        <li>Sipser, M. (2013). <i>Introduction to the Theory of Computation</i> (3rd ed.). Cengage Learning.</li>
+        <li>Hopcroft, J. E., Motwani, R., &amp; Ullman, J. D. (2007). <i>Introduction to Automata Theory, Languages, and Computation</i> (3rd ed.). Pearson.</li>
+        <li>Cook, S. A. (1971). The complexity of theorem-proving procedures. <i>Proceedings of the 3rd Annual ACM Symposium on Theory of Computing</i>, 151–158.</li>
+        <li>Karp, R. M. (1972). Reducibility among combinatorial problems. Dalam <i>Complexity of Computer Computations</i> (hlm. 85–103). Plenum Press.</li>
+        <li>Agrawal, M., Kayal, N., &amp; Saxena, N. (2004). PRIMES is in P. <i>Annals of Mathematics</i>, 160(2), 781–793.</li>
+        <li>Clay Mathematics Institute. <i>P vs NP Problem</i>. <a href="https://www.claymath.org/millennium/p-vs-np/" target="_blank" rel="noopener">claymath.org</a></li>
+      </ol>
+    </div>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" id="footerInfo"></div>
+  </footer>
+
+  <button id="toTop" title="Kembali ke atas">↑</button>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

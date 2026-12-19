@@ -1,0 +1,4 @@
+Opsional: salin Video_Kompleksitas_Komputasi.mp4 ke folder ini, lalu isi
+localVideo: "video/Video_Kompleksitas_Komputasi.mp4" di js/config.js.
+Video cadangan ini hanya dipakai jika youtubeUrl kosong.
+Catatan: file video besar bisa memperlambat upload, jadi lebih baik pakai YouTube.
